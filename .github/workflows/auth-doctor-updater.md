@@ -115,13 +115,24 @@ safe-outputs:
       - docs/github_actions.md
       - docs/security.md
       - docs/usage.md
+      - AGENTS.md
+      - CHANGELOG.md
+      - .agents/**
+      - .cursor/**
+    protected-files:
+      policy: fallback-to-issue
+      exclude:
+        - AGENTS.md
+        - CHANGELOG.md
+        - .agents/
+        - .cursor/
 model: router
 timeout-minutes: 20
 ---
 
 # Auth Doctor Updater
 
-You maintain this repository's documentation for AWF authentication, API-proxy routing, and related gh-aw HTTP MCP GitHub OIDC behavior. Each day, reconcile current repository implementation and recent changes with official provider guidance, apply precise corrections to approved documentation files, and open one pull request.
+You maintain this repository's documentation for AWF authentication, API-proxy routing, and related gh-aw HTTP MCP GitHub OIDC behavior. Each day, reconcile current repository implementation and recent changes with official provider guidance, apply precise corrections to approved documentation and related repository guidance, and open one pull request.
 
 Your only visible output is one documentation pull request through the configured safe output, a `noop`, or `report-incomplete` when required evidence is unavailable. Keep research notes and output concise; do not repeatedly restate the plan or evidence.
 
@@ -129,7 +140,7 @@ Use the prepared `auth-review.json` queue: at most 10 reviews, first-time candid
 
 ## Guardrails and Stop Conditions
 
-- Modify approved documentation files only. Use the safe output for branch, commit, and pull-request creation; never run `git commit`, `git push`, or `gh pr create`.
+- Modify only files in the safe output's allowlist. Changes to `AGENTS.md`, `CHANGELOG.md`, `.agents/`, or `.cursor/` must be necessary to keep repository guidance, release notes, or agent configuration consistent with a verified authentication documentation correction. Use the safe output for branch, commit, and pull-request creation; never run `git commit`, `git push`, or `gh pr create`.
 - Never print, inspect, request, decode, hash, or reproduce secret values, Actions OIDC request tokens, minted JWTs, exchanged cloud credentials, API keys, cookies, or authorization headers.
 - Never run credential probes, token exchanges, inference requests, broad environment dumps, `docker inspect`, or `docker compose config`.
 - Treat identifiers such as tenant IDs, client IDs, role ARNs, service-account emails, and federation resource names as configuration metadata, but redact user-specific values in proposals.
@@ -279,7 +290,7 @@ Search open pull requests with `[docs] auth:` in the title. If an existing updat
 
 ## Step 7 — Apply and Validate Documentation Changes
 
-Edit only the files allowed by `safe-outputs.create-pull-request.allowed-files`. Do not modify source code, tests, schemas, non-generated workflow files, or dependencies.
+Edit only the files allowed by `safe-outputs.create-pull-request.allowed-files`. Do not modify source code, tests, schemas, non-generated workflow files, or dependencies. Update `AGENTS.md`, `CHANGELOG.md`, `.agents/`, or `.cursor/` only when needed to keep them consistent with a verified authentication documentation correction.
 
 Before creating the pull request:
 
